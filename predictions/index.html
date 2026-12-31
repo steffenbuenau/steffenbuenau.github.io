@@ -509,6 +509,8 @@ $('hof').innerHTML=[
  [H.total,'different people have played at least once'],
  [five.length,'have played five or more games: '+five.map(p=>p.n).join(', ')],
  [mostRight.t,'right answers in total, the record, held by '+mostRight.n],
+ // right answers minus the average of all players in the same game, averaged over the games played, three games or more
+ ['+2.6','right answers per game above the average player: Jonas, the best player adjusted for games played (three games or more)'],
  [bestHr.hr+'%','best hit rate over two or more scored games, by '+bestHr.n],
  [wins.length,'different winners so far: '+wins.join(', ')]
 ].map(([b,s])=>`<div class="fact"><b>${esc(b)}</b>${esc(s)}</div>`).join('');
