@@ -33,8 +33,8 @@ h2.big{font-size:clamp(38px,5.4vw,76px);line-height:1.05;letter-spacing:-.015em}
 .head{padding-bottom:20px;border-bottom:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 48px}
 .head h2{flex:1 1 320px}
 .head .notes{flex:0 1 480px;font-size:15px}
-.lead .head{display:block}
-.lead .head .notes{margin-top:12px}
+.lead .head,#older .head{display:block}
+.lead .head .notes,#older .head .notes{margin-top:12px}
 summary.head{cursor:pointer;list-style:none;flex-wrap:nowrap;align-items:center;gap:16px}
 summary.head::-webkit-details-marker{display:none}
 summary.head h2{flex:1 1 auto}
@@ -43,6 +43,7 @@ summary.head::after{content:"";order:5;flex:none;width:12px;height:12px;border:s
 details[open]>summary.head::after{transform:rotate(-135deg) translate(-3px,-3px)}
 summary.head:hover h2{color:var(--blue)}
 #qd>.notes{margin-top:20px}
+#sources{margin-top:32px}#qd[open]+#sources{margin-top:56px}
 
 /* header and footer, as on kidlin.com */
 .site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--ink)}
@@ -281,6 +282,21 @@ tr.crowd td{color:var(--graphite);font-style:italic}
    <p class="notes">The bars show how the 76 of you voted. The blue bar is what actually happened.</p>
    <div class="qs" id="qs"></div>
   </details>
+  <details id="sources">
+   <summary class="head"><h2>Judgement calls and sources in 2026</h2></summary>
+  <div class="src">
+<ul>
+   <li>Le Pen: the appeals court in July upheld the conviction but cut the ban to 45 months (30 suspended), letting her run in 2027. Reduced, not overturned, so scored as No.</li>
+   <li>Deutsche Bahn: scored on the official operational punctuality (best month April, 64.4%). Passenger punctuality reached 69.7%.</li>
+   <li>Women's marathon: the overall record (2:09:56) stands. The women-only record that fell in London is a separate category.</li>
+   <li>Donut Lab: the energy density was measured by VTT, but the battery was not explained, so scored as No.</li>
+   <li>Epstein charges: none as of 19 December. If something is filed before New Year, this flips.</li>
+   <li>GTA VI: no result yet. It doesn’t count until Sony reports the October to December quarter in February 2027.</li>
+   <li>Prices on 1 December: gold about $3,650, EUA low €80s, orange juice about 136¢, Brent about $92, cocoa about $5,200, bitcoin about $61k.</li>
+  </ul>
+<p>Sources: <a target="_blank" rel="noopener" href="https://www.courthousenews.com/articles/french-court-allows-le-pen-to-run-for-president-in-2027-with-a-big-caveat">Le Pen ruling</a> · <a target="_blank" rel="noopener" href="https://www.nme.com/news/music/taylor-swift-and-travis-kelce-are-officially-married-3954949">Swift wedding</a> · <a target="_blank" rel="noopener" href="https://www.deutschebahn.com/de/presse/presse-start_zentrales_uebersicht/Puenktlichkeitswerte-6878476">DB punctuality</a> · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_dismissals_and_resignations_in_the_second_Trump_administration">Cabinet departures</a> · <a target="_blank" rel="noopener" href="https://www.ksat.com/entertainment/2026/03/16/michael-b-jordan-wins-best-actor-for-sinners-taking-home-his-first-oscar/">Oscars</a> · <a target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?date=2026-08-01%202026-08-31&q=Eminem,Beyonc%C3%A9">Google Trends</a> · <a target="_blank" rel="noopener" href="https://psyaccess.health/guides/where-in-europe/">Psilocybin in Europe</a> · <a target="_blank" rel="noopener" href="https://www.breakingtravelnews.com/news/article/andronis-makes-michelin-history-in-greece-with-three-stars-across-two-resta/">Michelin Greece</a> · <a target="_blank" rel="noopener" href="https://www.timeslive.co.za/news/africa/2026-12-09-malaria-deaths-climbed-in-2025-amid-funding-gaps-who-warns/">Malaria report</a> · <a target="_blank" rel="noopener" href="https://www.techspot.com/news/114686-gta-6-shatters-playstation-records-39-million-players.html">GTA VI launch</a> · <a target="_blank" rel="noopener" href="https://www.defensenews.com/global/mideast-africa/2026/02/28/us-israel-launch-major-combat-operations-in-iran/">Iran strikes</a> · <a target="_blank" rel="noopener" href="https://www.bikeradar.com/news/tadej-pogacar-2026-tour-de-france-records/">Tour de France</a> · <a target="_blank" rel="noopener" href="https://www.mercor.com/apex/apex-v1-leaderboard/">APEX leaderboard</a> · <a target="_blank" rel="noopener" href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident">Saxony-Anhalt</a> · <a target="_blank" rel="noopener" href="https://www.topgear.com/car-news/tech/donuts-labs-solid-state-battery-has-hit-409whkg-can-tech-transform-evs">Donut Lab</a> · <a target="_blank" rel="noopener" href="https://www.bairdmaritime.com/unmanned/unmanned-survey/sail-powered-autonomous-vessel-completes-solo-trans-atlantic-crossing-from-canary-islands-to-barbados">Autonomous sailboat</a> · <a target="_blank" rel="noopener" href="https://edgeconsultancykw.com/commodities-wrap-30-november-2026/">Commodities</a> · <a target="_blank" rel="noopener" href="https://bitcoinworld.co.in/bitcoin-rebounds-61k-worst-month-since-2022/">Bitcoin</a></p>
+  </div>
+  </details>
  </div>
 </section>
 
@@ -310,7 +326,7 @@ tr.crowd td{color:var(--graphite);font-style:italic}
 
 <section class="band" id="older">
  <div class="wrap">
-  <div class="head"><h2>The closest calls</h2>
+  <div class="head"><h2>The closest calls throughout the years</h2>
   <p class="notes">For each older game, the three questions where players were most evenly split. The answer in blue, with a tick, turned out right.</p></div>
   <div class="fool" id="fool"></div>
  </div>
@@ -327,23 +343,6 @@ tr.crowd td{color:var(--graphite);font-style:italic}
  </div>
 </section>
 
-<section class="band" id="sources">
- <div class="wrap">
-  <div class="head"><h2>Judgement calls and sources</h2></div>
-  <div class="src">
-<ul>
-   <li>Le Pen: the appeals court in July upheld the conviction but cut the ban to 45 months (30 suspended), letting her run in 2027. Reduced, not overturned, so scored as No.</li>
-   <li>Deutsche Bahn: scored on the official operational punctuality (best month April, 64.4%). Passenger punctuality reached 69.7%.</li>
-   <li>Women's marathon: the overall record (2:09:56) stands. The women-only record that fell in London is a separate category.</li>
-   <li>Donut Lab: the energy density was measured by VTT, but the battery was not explained, so scored as No.</li>
-   <li>Epstein charges: none as of 19 December. If something is filed before New Year, this flips.</li>
-   <li>GTA VI: no result yet. It doesn’t count until Sony reports the October to December quarter in February 2027.</li>
-   <li>Prices on 1 December: gold about $3,650, EUA low €80s, orange juice about 136¢, Brent about $92, cocoa about $5,200, bitcoin about $61k.</li>
-  </ul>
-<p>Sources: <a target="_blank" rel="noopener" href="https://www.courthousenews.com/articles/french-court-allows-le-pen-to-run-for-president-in-2027-with-a-big-caveat">Le Pen ruling</a> · <a target="_blank" rel="noopener" href="https://www.nme.com/news/music/taylor-swift-and-travis-kelce-are-officially-married-3954949">Swift wedding</a> · <a target="_blank" rel="noopener" href="https://www.deutschebahn.com/de/presse/presse-start_zentrales_uebersicht/Puenktlichkeitswerte-6878476">DB punctuality</a> · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_dismissals_and_resignations_in_the_second_Trump_administration">Cabinet departures</a> · <a target="_blank" rel="noopener" href="https://www.ksat.com/entertainment/2026/03/16/michael-b-jordan-wins-best-actor-for-sinners-taking-home-his-first-oscar/">Oscars</a> · <a target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?date=2026-08-01%202026-08-31&q=Eminem,Beyonc%C3%A9">Google Trends</a> · <a target="_blank" rel="noopener" href="https://psyaccess.health/guides/where-in-europe/">Psilocybin in Europe</a> · <a target="_blank" rel="noopener" href="https://www.breakingtravelnews.com/news/article/andronis-makes-michelin-history-in-greece-with-three-stars-across-two-resta/">Michelin Greece</a> · <a target="_blank" rel="noopener" href="https://www.timeslive.co.za/news/africa/2026-12-09-malaria-deaths-climbed-in-2025-amid-funding-gaps-who-warns/">Malaria report</a> · <a target="_blank" rel="noopener" href="https://www.techspot.com/news/114686-gta-6-shatters-playstation-records-39-million-players.html">GTA VI launch</a> · <a target="_blank" rel="noopener" href="https://www.defensenews.com/global/mideast-africa/2026/02/28/us-israel-launch-major-combat-operations-in-iran/">Iran strikes</a> · <a target="_blank" rel="noopener" href="https://www.bikeradar.com/news/tadej-pogacar-2026-tour-de-france-records/">Tour de France</a> · <a target="_blank" rel="noopener" href="https://www.mercor.com/apex/apex-v1-leaderboard/">APEX leaderboard</a> · <a target="_blank" rel="noopener" href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident">Saxony-Anhalt</a> · <a target="_blank" rel="noopener" href="https://www.topgear.com/car-news/tech/donuts-labs-solid-state-battery-has-hit-409whkg-can-tech-transform-evs">Donut Lab</a> · <a target="_blank" rel="noopener" href="https://www.bairdmaritime.com/unmanned/unmanned-survey/sail-powered-autonomous-vessel-completes-solo-trans-atlantic-crossing-from-canary-islands-to-barbados">Autonomous sailboat</a> · <a target="_blank" rel="noopener" href="https://edgeconsultancykw.com/commodities-wrap-30-november-2026/">Commodities</a> · <a target="_blank" rel="noopener" href="https://bitcoinworld.co.in/bitcoin-rebounds-61k-worst-month-since-2022/">Bitcoin</a></p>
-  </div>
- </div>
-</section>
 </main>
 
 <footer class="foot">
