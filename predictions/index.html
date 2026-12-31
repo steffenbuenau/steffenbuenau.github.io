@@ -35,15 +35,28 @@ h2.big{font-size:clamp(38px,5.4vw,76px);line-height:1.05;letter-spacing:-.015em}
 .head .notes{flex:0 1 480px;font-size:15px}
 .lead .head,#older .head{display:block}
 .lead .head .notes,#older .head .notes{margin-top:12px}
-summary.head{cursor:pointer;list-style:none;flex-wrap:nowrap;align-items:center;gap:16px}
-summary.head::-webkit-details-marker{display:none}
-summary.head h2{flex:1 1 auto}
-#qd:not([open]) .open,#qd[open] .shut{display:none}
-summary.head::after{content:"";order:5;flex:none;width:12px;height:12px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);margin:0 6px}
-details[open]>summary.head::after{transform:rotate(-135deg) translate(-3px,-3px)}
-summary.head:hover h2{color:var(--blue)}
-#qd>.notes{margin-top:20px}
-#sources{margin-top:32px}#qd[open]+#sources{margin-top:56px}
+.folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.folds:has(details[open]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.folds{grid-template-columns:minmax(0,1fr);gap:16px}}
+.fold>summary{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto 1fr;gap:10px 24px;align-items:start;height:100%;padding:clamp(20px,2.4vw,32px);background:var(--white);border:1px solid var(--rule);cursor:pointer;list-style:none}
+.fold[open]>summary{height:auto;grid-template-rows:auto auto}
+.fold>summary::-webkit-details-marker{display:none}
+.fold h2{grid-column:1;font-size:clamp(24px,2.2vw,30px);line-height:1.2}
+.fold .lab-c{grid-column:1}
+.fold .pm{grid-column:2;grid-row:1/3;position:relative;width:44px;height:44px;background:var(--blue)}
+.fold .pm::before,.fold .pm::after{content:"";position:absolute;left:14px;top:21px;width:16px;height:2px;background:var(--white)}
+.fold .pm::after{transform:rotate(90deg)}
+.fold[open] .pm::after{display:none}
+.fold>summary:hover{border-color:var(--blue)}.fold>summary:hover h2{color:var(--blue)}.fold>summary:hover .pm{background:var(--blue-dark)}
+.peek{grid-column:1/-1;align-self:end;margin-top:18px;font-size:13px;line-height:20px;color:var(--graphite)}
+.fold[open] .peek{display:none}
+.votes{display:flex;gap:2px;height:84px;margin-bottom:10px}
+.votes span{flex:1 1 0;display:flex;flex-direction:column-reverse;gap:1px}
+.votes i{display:block;background:var(--rule)}.votes i.w{background:var(--blue)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--rule);padding:4px 10px;color:var(--ink)}
+.fold:not([open]) .open,.fold[open] .shut{display:none}
+#qd>.notes{margin-top:24px}
 
 /* header and footer, as on kidlin.com */
 .site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--ink)}
@@ -277,13 +290,16 @@ tr.crowd td{color:var(--graphite);font-style:italic}
 
 <section class="band" id="questions" style="padding-top:0">
  <div class="wrap">
-  <details id="qd">
-   <summary class="head"><h2><span class="shut">Open to see all</span><span class="open">All</span> questions with the votes</h2></summary>
+  <div class="folds">
+  <details class="fold" id="qd">
+   <summary><span class="lab-c" id="qdn"></span><h2><span class="shut">Open to see all</span><span class="open">All</span> questions with the votes</h2><span class="pm" aria-hidden="true"></span>
+    <span class="peek"><span class="votes" id="votes" aria-hidden="true"></span>Each column is one question. Blue is the share who got it right. All grey means it isn’t scored.</span></summary>
    <p class="notes">The bars show how the 76 of you voted. The blue bar is what actually happened.</p>
    <div class="qs" id="qs"></div>
   </details>
-  <details id="sources">
-   <summary class="head"><h2>Judgement calls and sources in 2026</h2></summary>
+  <details class="fold" id="sources">
+   <summary><span class="lab-c" id="srcn"></span><h2>Judgement calls and sources in 2026</h2><span class="pm" aria-hidden="true"></span>
+    <span class="peek"><span class="tags" id="tags" aria-hidden="true"></span></span></summary>
   <div class="src">
 <ul>
    <li>Le Pen: the appeals court in July upheld the conviction but cut the ban to 45 months (30 suspended), letting her run in 2027. Reduced, not overturned, so scored as No.</li>
@@ -297,6 +313,18 @@ tr.crowd td{color:var(--graphite);font-style:italic}
 <p>Sources: <a target="_blank" rel="noopener" href="https://www.courthousenews.com/articles/french-court-allows-le-pen-to-run-for-president-in-2027-with-a-big-caveat">Le Pen ruling</a> · <a target="_blank" rel="noopener" href="https://www.nme.com/news/music/taylor-swift-and-travis-kelce-are-officially-married-3954949">Swift wedding</a> · <a target="_blank" rel="noopener" href="https://www.deutschebahn.com/de/presse/presse-start_zentrales_uebersicht/Puenktlichkeitswerte-6878476">DB punctuality</a> · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_dismissals_and_resignations_in_the_second_Trump_administration">Cabinet departures</a> · <a target="_blank" rel="noopener" href="https://www.ksat.com/entertainment/2026/03/16/michael-b-jordan-wins-best-actor-for-sinners-taking-home-his-first-oscar/">Oscars</a> · <a target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?date=2026-08-01%202026-08-31&q=Eminem,Beyonc%C3%A9">Google Trends</a> · <a target="_blank" rel="noopener" href="https://psyaccess.health/guides/where-in-europe/">Psilocybin in Europe</a> · <a target="_blank" rel="noopener" href="https://www.breakingtravelnews.com/news/article/andronis-makes-michelin-history-in-greece-with-three-stars-across-two-resta/">Michelin Greece</a> · <a target="_blank" rel="noopener" href="https://www.timeslive.co.za/news/africa/2026-12-09-malaria-deaths-climbed-in-2025-amid-funding-gaps-who-warns/">Malaria report</a> · <a target="_blank" rel="noopener" href="https://www.techspot.com/news/114686-gta-6-shatters-playstation-records-39-million-players.html">GTA VI launch</a> · <a target="_blank" rel="noopener" href="https://www.defensenews.com/global/mideast-africa/2026/02/28/us-israel-launch-major-combat-operations-in-iran/">Iran strikes</a> · <a target="_blank" rel="noopener" href="https://www.bikeradar.com/news/tadej-pogacar-2026-tour-de-france-records/">Tour de France</a> · <a target="_blank" rel="noopener" href="https://www.mercor.com/apex/apex-v1-leaderboard/">APEX leaderboard</a> · <a target="_blank" rel="noopener" href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident">Saxony-Anhalt</a> · <a target="_blank" rel="noopener" href="https://www.topgear.com/car-news/tech/donuts-labs-solid-state-battery-has-hit-409whkg-can-tech-transform-evs">Donut Lab</a> · <a target="_blank" rel="noopener" href="https://www.bairdmaritime.com/unmanned/unmanned-survey/sail-powered-autonomous-vessel-completes-solo-trans-atlantic-crossing-from-canary-islands-to-barbados">Autonomous sailboat</a> · <a target="_blank" rel="noopener" href="https://edgeconsultancykw.com/commodities-wrap-30-november-2026/">Commodities</a> · <a target="_blank" rel="noopener" href="https://bitcoinworld.co.in/bitcoin-rebounds-61k-worst-month-since-2022/">Bitcoin</a></p>
   </div>
   </details>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ideas" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Ideas for the 2027 predictions</h2></div>
+  <form id="g">
+   <textarea id="idea" rows="4" minlength="5" maxlength="1000" required placeholder="Prediction and how to validate it" aria-label="Prediction and how to validate it"></textarea>
+   <button type="submit">Send idea</button>
+  </form>
+  <div class="msg" id="gmsg" role="status"></div>
  </div>
 </section>
 
@@ -329,17 +357,6 @@ tr.crowd td{color:var(--graphite);font-style:italic}
   <div class="head"><h2>The closest calls throughout the years</h2>
   <p class="notes">For each older game, the three questions where players were most evenly split. The answer in blue, with a tick, turned out right.</p></div>
   <div class="fool" id="fool"></div>
- </div>
-</section>
-
-<section class="band" id="ideas">
- <div class="wrap">
-  <div class="head"><h2>Ideas for the next predictions</h2></div>
-  <form id="g">
-   <textarea id="idea" rows="4" minlength="5" maxlength="1000" required placeholder="Prediction and how to validate it" aria-label="Prediction and how to validate it"></textarea>
-   <button type="submit">Send idea</button>
-  </form>
-  <div class="msg" id="gmsg" role="status"></div>
  </div>
 </section>
 
@@ -426,6 +443,9 @@ function qcards(){
   return `<article class="q${pend(q)?' pend':q.a?'':' open'}"><div class="cat">${esc(q.cat)}${pend(q)?' · no result yet':q.a?'':' · not scored'}</div><h3>${esc(q.t)}</h3>${opts}<p class="ex">${esc(q.x)}</p></article>`}).join('');
 }
 qcards();
+$('qdn').textContent=Qs.length+' questions, '+N+' players';
+$('votes').innerHTML=Qs.map(q=>'<span>'+Object.keys(q.o).sort((a,b)=>(b===q.a)-(a===q.a)).filter(k=>q.cnt[k]).map(k=>`<i${k===q.a?' class="w"':''} style="flex:${q.cnt[k]} 0 0"></i>`).join('')+'</span>').join('');
+{const li=[...document.querySelectorAll('#sources li')];$('srcn').textContent=li.length+' notes, '+document.querySelectorAll('#sources .src a').length+' sources';$('tags').innerHTML=li.map(x=>`<span>${esc(x.textContent.split(':')[0].replace(' on 1 December',''))}</span>`).join('')}
 for(const a of document.querySelectorAll('a[href="#questions"]'))a.addEventListener('click',()=>{$('qd').open=true});
 
 // personal view
