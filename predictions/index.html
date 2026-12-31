@@ -37,6 +37,7 @@ h2.big{font-size:clamp(38px,5.4vw,76px);line-height:1.05;letter-spacing:-.015em}
 .lead .head .notes,#older .head .notes{margin-top:12px}
 .folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .folds:has(details[open]){grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px){.fold.top{order:-1}}
 @media(max-width:900px){.folds{grid-template-columns:minmax(0,1fr);gap:16px}}
 .fold>summary{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto 1fr;gap:10px 24px;align-items:start;height:100%;padding:clamp(20px,2.4vw,32px);background:var(--white);border:1px solid var(--rule);cursor:pointer;list-style:none}
 .fold[open]>summary{height:auto;grid-template-rows:auto auto}
@@ -446,7 +447,10 @@ qcards();
 $('qdn').textContent=Qs.length+' questions, '+N+' players';
 $('votes').innerHTML=Qs.map(q=>'<span>'+Object.keys(q.o).sort((a,b)=>(b===q.a)-(a===q.a)).filter(k=>q.cnt[k]).map(k=>`<i${k===q.a?' class="w"':''} style="flex:${q.cnt[k]} 0 0"></i>`).join('')+'</span>').join('');
 {const li=[...document.querySelectorAll('#sources li')];$('srcn').textContent=li.length+' notes, '+document.querySelectorAll('#sources .src a').length+' sources';$('tags').innerHTML=li.map(x=>`<span>${esc(x.textContent.split(':')[0].replace(' on 1 December',''))}</span>`).join('')}
-for(const a of document.querySelectorAll('a[href="#questions"]'))a.addEventListener('click',()=>{$('qd').open=true});
+// the card opened first stays on top, so its button stays under the pointer
+const folds=[$('qd'),$('sources')],first=d=>folds.forEach(x=>x.classList.toggle('top',x===d));
+for(const d of folds)d.firstElementChild.addEventListener('click',()=>{const o=folds.find(x=>x!==d);if(!o.open)first(d.open?null:d)});
+for(const a of document.querySelectorAll('a[href="#questions"]'))a.addEventListener('click',()=>{first($('qd'));$('qd').open=true});
 
 // personal view
 function you(p){
