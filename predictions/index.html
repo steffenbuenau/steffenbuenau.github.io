@@ -27,7 +27,9 @@ a:hover{color:var(--blue-dark)}
 .band{padding-block:clamp(40px,5vw,72px)}
 .lab-c,.kick,.tbl th,.cat,.chip,.gy,.fool .yl-t{font-family:var(--label);font-size:12px;line-height:1.35;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
 .notes{color:var(--graphite)}
+.part{border:0;border-top:1px solid var(--ink);margin:0}
 h2.big{font-size:clamp(38px,5.4vw,76px);line-height:1.05;letter-spacing:-.015em}
+#history .head{display:block}#history .head .notes{margin-top:20px;max-width:none}
 .head{padding-bottom:20px;border-bottom:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 48px}
 .head h2{flex:1 1 320px}
 .head .notes{flex:0 1 480px;font-size:15px}
@@ -71,7 +73,7 @@ button:not(:disabled):hover{background:var(--blue-dark);border-color:var(--blue-
 
 /* exhibits: white card, rule border */
 .ex-card{background:var(--white);border:1px solid var(--rule);padding:clamp(20px,2.4vw,32px)}
-.ex-card h3{font-size:24px;margin-top:10px}
+.ex-card h3{font-size:24px;margin-top:10px}.ex-card h3:first-child{margin-top:0}
 .ex-card .notes{font-size:13px;line-height:20px;margin-top:8px}
 .bars{columns:3 300px;column-gap:48px;margin-top:24px}
 .bar{break-inside:avoid;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px;line-height:20px;padding:4px 0}
@@ -237,8 +239,7 @@ tr.crowd td{color:var(--graphite);font-style:italic}
    <div class="scroll"><table class="tbl" id="lb"></table></div>
   </div>
   <div class="ex-card">
-   <div class="lab-c">Score spread</div>
-   <h3 id="crowdnote"></h3>
+   <h3>Points distribution</h3>
    <p class="notes">How many forecasters landed on each score.</p>
    <div class="hist" id="hist"></div>
    <div class="hx" id="hx"></div>
@@ -253,6 +254,8 @@ tr.crowd td{color:var(--graphite);font-style:italic}
   <div class="bars" id="bars"></div>
  </div>
 </section>
+
+<div class="wrap"><hr class="part"></div>
 
 <section class="band" id="history">
  <div class="wrap">
@@ -369,9 +372,8 @@ const crowdRight=scored.filter(q=>crowdAns[q.i]===q.a).length;
 const S=D.scores, med=S[Math.floor(S.length/2)], top=S[S.length-1];
 const beatCrowd=S.filter(x=>x>crowdScore).length;
 
-// the forecasters who beat the crowd, best first
-const BEAT=["Jonas F.", "Stefan K.", "Alex S.", "Simon J.", "Daniel L.", "Sebastian H."];
-$('figs').innerHTML=[[crowdScore+'/'+D.max,'the crowd’s score'],[(crowdScore+1)+'+','needed to beat it'],[beatCrowd+'/'+N,'beat the crowd',BEAT.join(', ')]].map(([b,s,n])=>`<div class="fig"><b>${b}</b><span>${s}</span>${n?`<small>${esc(n)}</small>`:''}</div>`).join('');
+$('figs').innerHTML=[[crowdScore+'/'+D.max,'the crowd’s score'],[(crowdScore+1)+'+','needed to beat it'],[beatCrowd+'/'+N,'beat the crowd','<a href="#f" id="rev">Did you? Reveal the score</a>']].map(([b,s,n])=>`<div class="fig"><b>${b}</b><span>${s}</span>${n?`<small>${n}</small>`:''}</div>`).join('');
+$('rev').addEventListener('click',e=>{e.preventDefault();$('f').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('em').focus({preventScroll:true})});
 
 const srt=[...scored].sort((a,b)=>share(b,b.a)-share(a,a.a));
 $('bars').innerHTML=srt.map(q=>{const s=share(q,q.a);return `<div class="bar${s<34?' lo':''}"><span class="lab">${esc(short[q.k])}</span><span class="fl" style="width:${s}%"></span><span class="pc">${s}%</span></div>`}).join('');
@@ -392,7 +394,6 @@ function lb(){
  const lo=S[0],hi=S[S.length-1],c={};S.forEach(s=>c[s]=(c[s]||0)+1);const mx=Math.max(...Object.values(c));
  let h='',x='';for(let s=lo;s<=hi;s++){h+=`<div class="col${me&&me.s===s?' me':s>crowdScore?' beat':''}">${me&&me.s===s?'you':c[s]||''}<i style="height:${Math.round(180*(c[s]||0)/mx)}px"></i></div>`;x+=`<span>${(s-lo)%2?'':s}</span>`}
  $('hist').innerHTML=h;$('hx').innerHTML=x;
- $('crowdnote').textContent=`The crowd scored ${crowdScore}, and only ${beatCrowd} of ${N} forecasters did better`;
 }
 lb();
 
